@@ -28,7 +28,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -74,7 +73,7 @@ fun CanvasTopAppBar(
         navigationIcon = {
             if (canClose) {
                 val description = stringResource(R.string.close)
-                ToolbarTooltip(description, TooltipAnchorPosition.Below) {
+                ToolbarTooltip(description) {
                     IconButton(onClick = onClose) {
                         Icon(
                             imageVector = Icons.Filled.Close,
@@ -88,7 +87,7 @@ fun CanvasTopAppBar(
             when (currentScreen) {
                 is Screen.Home -> {
                     val historyDescription = stringResource(R.string.history)
-                    ToolbarTooltip(historyDescription, TooltipAnchorPosition.Below) {
+                    ToolbarTooltip(historyDescription) {
                         IconButton(
                             onClick = onShowHistory,
                             enabled = hasHistory,
@@ -110,7 +109,7 @@ fun CanvasTopAppBar(
                                     false -> stringResource(R.string.share)
                                 }
 
-                                ToolbarTooltip(description, TooltipAnchorPosition.Below) {
+                                ToolbarTooltip(description) {
                                     SplitButtonDefaults.LeadingButton(
                                         onClick = when (isWritable) {
                                             true -> onSave
@@ -135,7 +134,7 @@ fun CanvasTopAppBar(
                             trailingButton = {
                                 val description = stringResource(R.string.more)
 
-                                ToolbarTooltip(description, TooltipAnchorPosition.Below) {
+                                ToolbarTooltip(description) {
                                     SplitButtonDefaults.TrailingButton(
                                         checked = checked,
                                         onCheckedChange = { checked = it },

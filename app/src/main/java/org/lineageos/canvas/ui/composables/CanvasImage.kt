@@ -5,6 +5,7 @@
 
 package org.lineageos.canvas.ui.composables
 
+import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,9 +34,9 @@ import androidx.compose.ui.unit.roundToIntSize
 import androidx.compose.ui.unit.toOffset
 import androidx.compose.ui.unit.toRect
 import androidx.compose.ui.unit.toSize
-import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import org.lineageos.canvas.ext.size
 import org.lineageos.canvas.ext.times
+import org.lineageos.canvas.ui.LocalNavAnimatedContentScope
 import org.lineageos.canvas.ui.LocalSharedTransitionScope
 import kotlin.math.min
 
@@ -169,6 +170,7 @@ data class ImageInformation(
  * @param modifier The [Modifier] to apply
  * @param onImageInformation Called when the image information is ready
  */
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun CanvasImage(
     imageBitmap: ImageBitmap,

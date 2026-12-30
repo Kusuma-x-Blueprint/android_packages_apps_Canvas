@@ -11,19 +11,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoFixNormal
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -32,7 +34,7 @@ import org.lineageos.canvas.models.Action
 import org.lineageos.canvas.models.EditMode
 import org.lineageos.canvas.models.HistoryList
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistorySheet(
     history: HistoryList.Snapshot<Action>,
@@ -54,7 +56,7 @@ fun HistorySheet(
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             item {
                 HistoryItem(
@@ -85,7 +87,6 @@ fun HistorySheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun HistoryItem(
     index: Int,
@@ -97,24 +98,51 @@ private fun HistoryItem(
     isReverted: Boolean,
     onClick: () -> Unit,
 ) {
-    SegmentedListItem(
-        selected = isCurrent,
+    val shape = when {
+        isCurrent -> RoundedCornerShape(24.dp)
+        count == 1 -> RoundedCornerShape(16.dp)
+        index == 0 -> RoundedCornerShape(
+            topStart = 16.dp,
+            topEnd = 16.dp,
+            bottomStart = 4.dp,
+            bottomEnd = 4.dp,
+        )
+        index == count - 1 -> RoundedCornerShape(
+            topStart = 4.dp,
+            topEnd = 4.dp,
+            bottomStart = 16.dp,
+            bottomEnd = 16.dp,
+        )
+        else -> RoundedCornerShape(4.dp)
+    }
+
+    val containerColor = if (isCurrent) {
+        MaterialTheme.colorScheme.secondaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerHigh
+    }
+    val contentColor = when {
+        isCurrent -> MaterialTheme.colorScheme.onSecondaryContainer
+        isReverted -> MaterialTheme.colorScheme.onSurfaceVariant
+        else -> MaterialTheme.colorScheme.onSurface
+    }
+
+    Surface(
         onClick = onClick,
-        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
-        leadingContent = { Icon(imageVector = icon, contentDescription = null) },
-        supportingContent = detail?.let { { Text(it) } },
-        colors = if (isReverted) {
-            val variant = MaterialTheme.colorScheme.onSurfaceVariant
-            ListItemDefaults.segmentedColors(
-                contentColor = variant,
-                leadingContentColor = variant,
-                supportingContentColor = variant,
-            )
-        } else {
-            ListItemDefaults.segmentedColors()
-        },
+        shape = shape,
+        color = containerColor,
     ) {
-        Text(title)
+        ListItem(
+            headlineContent = { Text(title) },
+            leadingContent = { Icon(imageVector = icon, contentDescription = null) },
+            supportingContent = detail?.let { { Text(it) } },
+            colors = ListItemDefaults.colors(
+                containerColor = Color.Transparent,
+                headlineColor = contentColor,
+                leadingIconColor = contentColor,
+                supportingColor = contentColor,
+            ),
+        )
     }
 }
 

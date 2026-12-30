@@ -14,7 +14,7 @@ android_app {
     resource_dirs: ["src/main/res"],
     manifest: "src/main/AndroidManifest.xml",
 
-    sdk_version: "37",
+    sdk_version: "36",
     product_specific: true,
 
     aaptflags: [
@@ -40,7 +40,6 @@ android_app {
         "androidx.compose.material3_material3",
         "androidx.compose.runtime_runtime",
         "androidx.compose.runtime_runtime-annotation",
-        "androidx.compose.runtime_runtime-retain",
         "androidx.compose.runtime_runtime-saveable",
         "androidx.compose.ui_ui",
         "androidx.compose.ui_ui-geometry",
@@ -58,10 +57,6 @@ android_app {
         "androidx.lifecycle_lifecycle-viewmodel",
         "androidx.lifecycle_lifecycle-viewmodel-compose",
         "androidx.lifecycle_lifecycle-viewmodel-savedstate",
-        "androidx.navigation3_navigation3-runtime",
-        "androidx.navigation3_navigation3-ui",
-        "androidx.navigationevent_navigationevent",
-        "androidx.navigationevent_navigationevent-compose",
         "androidx.savedstate_savedstate",
         "androidx.savedstate_savedstate-compose",
         "androidx.window_window-core",

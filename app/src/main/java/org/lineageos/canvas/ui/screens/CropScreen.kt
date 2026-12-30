@@ -5,6 +5,7 @@
 
 package org.lineageos.canvas.ui.screens
 
+import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
@@ -30,10 +31,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
-import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import org.lineageos.canvas.ext.drawCropOverlay
 import org.lineageos.canvas.models.Action
 import org.lineageos.canvas.models.Handle
+import org.lineageos.canvas.ui.LocalNavAnimatedContentScope
 import org.lineageos.canvas.ui.LocalSharedTransitionScope
 import org.lineageos.canvas.ui.composables.CanvasBottomBar
 import org.lineageos.canvas.ui.composables.CanvasImage
@@ -93,6 +94,7 @@ fun CropScreen(
     }
 }
 
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun CropOverlay(
     imageBounds: Rect,
